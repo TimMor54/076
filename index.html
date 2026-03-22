@@ -1,0 +1,744 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Картография (5)</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2763e57c-5871-81e4-88d8-ddb1ef7334d9" class="page sans"><header><img class="page-cover-image" src="%25D0%25BC%25D0%25B8%25D1%2581%25D1%2581%25D0%25B8%25D1%2581%25D0%25B8%25D0%25BF%25D0%25B8.jpg" style="object-position:center 50%"/><div class="page-header-icon page-header-icon-with-cover"><img class="icon" src="map-navigation.svg"/></div><h1 class="page-title" dir="auto">Картография (5)</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="2763e57c-5871-8192-b42a-e77f1e7ac885" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-8182-b21d-e61169122200" class="image"><a href="Untitled.png"><img style="width:652.982177734375px" src="Untitled.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-81aa-96fb-f99e0d1a9cd3" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-81e1-a105-e80a4f170e47" class="">Географическая карта - это:<div class="indented"><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-81ba-b34f-f30825be5aca" class="numbered-list" start="1"><li>уменьшенное</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-8160-a6aa-c073ccb0ab0c" class="numbered-list" start="2"><li>обобщённое</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-81cd-b0b1-e03f5d43ec7c" class="numbered-list" start="3"><li>построенное в картографической проекции с помощью условных знаков</li></ol></div></div></p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8100-b56b-c0a85cc97fb7" class="">изображение земной поверхности или её частей.</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-81de-b99f-c064c1f4dfaa" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-814a-8891-fad5c19d56c3" class="image" style="text-align:left"><a href="Untitled%201.png"><img style="width:432px" src="Untitled%201.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-81cf-a178-d72287249642" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2763e57c-5871-81f2-bc31-db5467835fe9" class="">Масштаб</h2></div><div style="display:contents" dir="auto"><h3 id="2763e57c-5871-8158-a3a2-d165cb5caf1f" class="">Виды записи масштаба</h3></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-8127-bfb5-c3d8827da2a4" class="numbered-list" start="1"><li><strong><span style="border-bottom:0.05em solid">Численный</span></strong> (например, 1:100000)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-81a8-a75f-edb1df7b02ab" class="numbered-list" start="2"><li><strong><span style="border-bottom:0.05em solid">Именованный</span></strong> (например, “в одном сантиметре 180 километров”)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-8130-996a-e572d9a98764" class="numbered-list" start="3"><li><strong><span style="border-bottom:0.05em solid">Линейный</span></strong> (на карте изображается масштабная линейка)</li></ol></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-81a6-b0af-c164654fc484" class="image" style="text-align:left"><a href="Untitled%202.png"><img style="width:432px" src="Untitled%202.png"/></a></figure></div><div style="display:contents" dir="auto"><h3 id="2763e57c-5871-81d9-bb21-c9a3ebc06fe1" class="">Классификация карт по масштабу</h3></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-8148-87a4-c15b133976d2" class="numbered-list" start="1"><li>Планы (1 : 5000 и крупнее)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-8147-9c44-c6dfedfab993" class="numbered-list" start="2"><li>Крупномасштабные (1 : 10 000 —  1 : 200 000)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-81da-8078-cd3597b1aaaf" class="numbered-list" start="3"><li>Среднемасштабные (1 : 200 000 — 1 : 1 000 000)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-8155-bec7-f42c3ff14d9f" class="numbered-list" start="4"><li>Мелкомасштабные (мельче 1 : 1 000 000)</li></ol></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-81da-afa5-c8fad64d39bc" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2763e57c-5871-814c-ab93-d6854d35aa38" class="">Генерализация</h2></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-81e2-80a0-f1926f49c256" class="">Не получится отобразить на карте во всех подробностях абсолютно каждый объект, находящийся на данной территории.</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8191-84ae-fb3c124dfa60" class="">Генерализация в картографии - отбор и обобщение изображаемых на карте объектов</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-81f0-9dcf-f2c283a2ae12" class="">Факторы генерализации:</p></div><div style="display:contents" dir="auto"><ul id="2763e57c-5871-813f-b4f7-d5f013eab07a" class="bulleted-list"><li style="list-style-type:disc">Назначение карты</li></ul></div><div style="display:contents" dir="auto"><ul id="2763e57c-5871-8184-a061-d112fe8ba5e6" class="bulleted-list"><li style="list-style-type:disc">Масштаб</li></ul></div><div style="display:contents" dir="auto"><ul id="2763e57c-5871-8176-92da-f9a050bbfd51" class="bulleted-list"><li style="list-style-type:disc">Особенности картографируемого объекта</li></ul></div><div style="display:contents" dir="auto"><ul id="2763e57c-5871-81e1-94f3-e2152518894c" class="bulleted-list"><li style="list-style-type:disc">Степень изученности объекта/территории</li></ul></div><div style="display:contents" dir="auto"><ul id="2763e57c-5871-8153-9281-d844d84d5ea9" class="bulleted-list"><li style="list-style-type:disc">Требования к оформлению карты</li></ul></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8113-8fe4-d8ada1f13b53" class="">Геометрическая точность при генерализации может нарушаться ради сохранения содержательного подобия.</p></div><div style="display:contents" dir="auto"><h2 id="2763e57c-5871-8168-9808-cc7f7815b982" class="">Типы географических карт</h2></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-81e3-a0b7-d793b1928502" class="numbered-list" start="1"><li>Аналитические (отображают распространение одного явления или характеристики)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-8184-9a3c-edcf6d8b7b71" class="numbered-list" start="2"><li>Комплексные карты (отображают несколько схожих по тематике явлений или набор характеристик. Пример - топографические карты)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-81eb-90de-d151c3e22013" class="numbered-list" start="3"><li>Синтетические карты (Позволяют получить представление об объекте на основе синтетических показателей.)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-81c4-a5de-f1d4ce095cd8" class="numbered-list" start="4"><li>Карты динамики (Показывают движение, развитие)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-81f7-a151-eb96c8df38a8" class="numbered-list" start="5"><li>Карты взаимосвязей (например, многие карты экологической тематики)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-812c-8d9d-cad4ff480db5" class="numbered-list" start="6"><li>Инвентаризационные карты (фактическая опись чего-либо)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-8124-9fcb-f0e4a7803c53" class="numbered-list" start="7"><li>Оценочные карты</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-8155-bb00-d0deb346f66f" class="numbered-list" start="8"><li>Индикационные карты</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-81a5-9824-e48a92fd481a" class="numbered-list" start="9"><li>Прогнозные, рекомендательные карты</li></ol></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8195-892f-e26af62841ca" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2763e57c-5871-819a-8afe-d49b7b0abbe6" class="">Проекции</h2></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8105-a063-eba95e3e733c" class="">Проблема, которую призваны решить проекции - перенести шарообразную поверхность Земли (или её часть) на плоскую поверхность с наименьшими искажениями.</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-81d1-a367-ca201102b349" class="">Очевидно, что полностью избежать искажений невозможно.</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-818f-88e6-c439f076dafc" class=""><strong><span style="border-bottom:0.05em solid">Виды искажений:</span></strong><div class="indented"><div style="display:contents" dir="auto"><ul id="2763e57c-5871-8103-8338-f8c838ad0f03" class="bulleted-list"><li style="list-style-type:disc">Искажения длин<br/>     В каждой точке карты для каждого направления определён <span style="border-bottom:0.05em solid">частный масштаб</span> (да, даже в одной точке он может быть разным в зависимости от направления).<br/>     Для наглядного изображения частных масштабов можно для любой точки карты построить <span style="border-bottom:0.05em solid">эллипс искажений</span> (показывающий, как бесконечно маленький круг на земной поверхности, расположенный в данной точке, отобразился бы на карте).</li></ul></div><div style="display:contents" dir="auto"><ul id="2763e57c-5871-81f4-8c65-cb5cb6a834e4" class="bulleted-list"><li style="list-style-type:disc">Искажения углов</li></ul></div><div style="display:contents" dir="auto"><ul id="2763e57c-5871-81aa-9115-fb92f98eea36" class="bulleted-list"><li style="list-style-type:disc">Искажения площадей</li></ul></div></div></p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8171-a361-f5ae11a6224a" class=""><em>Примечание:  Искажения углов и площадей являются следствием искажения длин.</em></p></div><div style="display:contents" dir="auto"><div id="2763e57c-5871-81d7-a055-f05f9fd77644" class="column-list"><div style="display:contents" dir="auto"><div id="2763e57c-5871-8136-a578-f92e871e981d" style="width:43.75%" class="column"><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-8120-8261-ef0532792c50" class="image"><a href="Untitled%203.png"><img style="width:528px" src="Untitled%203.png"/></a></figure></div></div></div><div style="display:contents" dir="auto"><div id="2763e57c-5871-8177-97c0-d535c0438677" style="width:56.25%" class="column"><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-8167-8731-d706833e6e55" class="image"><a href="Untitled%204.png"><img style="width:672px" src="Untitled%204.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8104-8cd1-e34f85986a8a" class="">
+</p></div></div></div></div></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8136-b96a-ca8ce0c4aeec" class=""><strong><span style="border-bottom:0.05em solid">Точки (или линии) нулевых искажений</span></strong> - в них частный масштаб по всем направлениям равен главному масштабу карты. </p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-816f-9f53-f55ac6071ad7" class=""><strong><span style="border-bottom:0.05em solid">Изоколы</span></strong> - изолинии, соединяющие точки с равными искажениями</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8169-b6a8-d789ace3d9f7" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8174-b4f9-d27a38182391" class=""><strong><span style="border-bottom:0.05em solid">Локсодромия</span></strong> - линия движения с постоянным курсом</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8154-a13c-d10ce7e02e81" class=""><strong><span style="border-bottom:0.05em solid">Ортодромия</span></strong> - линия на карте между двумя точками, соответствующая кратчайшему пути между этими точками на местности</p></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-8126-b9cc-c304ad848996" class="image"><a href="Untitled%205.png"><img style="width:707.9886474609375px" src="Untitled%205.png"/></a><figcaption>Ортодромия и локсодромия на глобусе</figcaption></figure></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-814a-a912-d174e13b1142" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-8109-afd3-f0dcd06f3cc2" class="image" style="text-align:left"><a href="Untitled%206.png"><img style="width:720px" src="Untitled%206.png"/></a><figcaption>Ортодромия и локсодромия между Лондоном и Сиэттлом на карте.</figcaption></figure></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8124-8af3-d94b9f4a2ef3" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8130-9d0d-cb33d5dd7601" class=""><strong><span style="border-bottom:0.05em solid">Факторы, влияющие на выбор проекции:</span></strong><div class="indented"><div style="display:contents" dir="auto"><ul id="2763e57c-5871-8184-aee9-d112ab1c5834" class="bulleted-list"><li style="list-style-type:disc">Расположение и форма картографируемой территории</li></ul></div><div style="display:contents" dir="auto"><ul id="2763e57c-5871-8189-b5b9-fdd4f0d1c7c5" class="bulleted-list"><li style="list-style-type:disc">Назначение карты</li></ul></div></div></p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8186-9a73-ea5004779472" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-811d-9542-ce40c66972b9" class=""><strong><span style="border-bottom:0.05em solid">Классификация проекций по характеру искажений:</span></strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-81df-9356-f6a22b2a29ab" class="numbered-list" start="1"><li><span style="border-bottom:0.05em solid">Равноугольные</span> (Их также называют конформными. Угол на местности равен углу на карте. Эллипс искажения в каждой точке является окружностью, но площадь этой окружности в разных точках разная. Такие карты очень удобны для навигации)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-814d-9f9e-f090416a77aa" class="numbered-list" start="2"><li><span style="border-bottom:0.05em solid">Равновеликие</span> (Отсутствуют искажения площадей)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-81ac-92ec-f66739b830cd" class="numbered-list" start="3"><li><span style="border-bottom:0.05em solid">Произвольные</span> (Все остальные). Частный случай - равнопромежуточные проекции (В них отсутствуют искажения длин по некоторым направлениям. Отсутствия искажений длин по всем направлениям добиться не получится). </li></ol></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8191-9a53-f84676a77e60" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8105-ae95-d6771a77e737" class=""><strong><span style="border-bottom:0.05em solid">Классификация проекций по выбору поверхности проектирования:</span></strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-8190-a19d-c6a562b05ef3" class="numbered-list" start="1"><li><strong><span style="border-bottom:0.05em solid">Цилиндрические</span></strong><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-8167-a4d4-fbf20bafc88f" class="image" style="text-align:center"><a href="Untitled%207.png"><img style="width:624px" src="Untitled%207.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-81be-97ec-cc5993587dab" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8166-bc3c-faf21b3f2c38" class="">Пример - <strong><span style="border-bottom:0.05em solid">проекция Меркатора</span></strong></p></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-81f8-8a2c-d6f0ca7f77d7" class="image" style="text-align:center"><a href="Untitled%208.png"><img style="width:624px" src="Untitled%208.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-81a8-ab61-e1dc9f4e8aa7" class="image" style="text-align:center"><a href="Untitled%209.png"><img style="width:672px" src="Untitled%209.png"/></a></figure></div></li></ol></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-81a0-9789-ff14cbc0c815" class="">
+</p></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-8193-ad8b-f69895c52b98" class="numbered-list" start="2"><li><strong><span style="border-bottom:0.05em solid">Конические</span></strong> (Конус может быть касательным и секущим. Ось конуса чаще всего совпадает с осью вращения Земли)</li></ol></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-81b8-a3c7-f9be11792d3a" class="image"><a href="Untitled%2010.png"><img style="width:624px" src="Untitled%2010.png"/></a></figure></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-81fe-9fbe-c287cece124e" class="numbered-list" start="3"><li><strong><span style="border-bottom:0.05em solid">Азимутальные</span></strong> (поверхность проектирования - плоскость. в зависимости от положения этой плоскости делятся на Прямые(нормальные), Поперечные и Косые)</li></ol></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-811a-b49f-cacdc986777b" class="image"><a href="Untitled%2011.png"><img style="width:624px" src="Untitled%2011.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-817a-9bf7-db8084d5559d" class="">     Также азимутальные проекции различают между собой по выбору положения точки проектирования (см. рисунок ниже).</p></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-81c6-abff-fea6df62553a" class="image"><a href="Untitled%2012.png"><img style="width:624px" src="Untitled%2012.png"/></a></figure></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-81e9-be02-dc7cc84d178e" class="numbered-list" start="4"><li><strong><span style="border-bottom:0.05em solid">Поликонические</span></strong> (проектирование на два и более конусов)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-814f-a088-ed012f3914f8" class="numbered-list" start="5"><li><strong><span style="border-bottom:0.05em solid">Псевдоцилиндрические</span></strong> (Центральный меридиан и все параллели - прямые линии. Пример - проекция Вагнера)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-81b5-871b-de397899ff35" class="numbered-list" start="6"><li><strong><span style="border-bottom:0.05em solid">Псевдоконические</span></strong> (пример - проекция Вернера (”сердечко”))</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-81ca-9757-e857fb39a27a" class="numbered-list" start="7"><li><strong><span style="border-bottom:0.05em solid">Псевдоазимутальные</span></strong></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-8110-9e15-ea03947b9684" class="numbered-list" start="4"><li><strong><span style="border-bottom:0.05em solid">Полиэдрические</span></strong><strong> </strong>или многогранные (Проектирование на многогранник. Пример на рисунке - проекция Димаксион. Поверхностью проектирования является икосаэдр)</li></ol></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-8104-927f-ea5d6ed7c0a7" class="image"><a href="Untitled%2013.png"><img style="width:528px" src="Untitled%2013.png"/></a></figure></div><div style="display:contents" dir="auto"><ol type="1" id="2763e57c-5871-813c-b6d3-cb07eecdabd1" class="numbered-list" start="9"><li><strong><span style="border-bottom:0.05em solid">Полосные</span></strong> (Поверхность Земли разделяется на полосы, в итоге карта имеет разрывы, зато искажения минимизируются. Пример на рисунке ниже - <span style="border-bottom:0.05em solid">произвольная проекция ЦНИИГАиК</span> с разрывами по океанам. Также есть, например, <span style="border-bottom:0.05em solid">проекция Муревскиса</span> с разрывами по материкам)</li></ol></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-81e6-8a1b-e25e54fe46a4" class="image"><a href="Untitled%2014.png"><img style="width:576px" src="Untitled%2014.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8106-aa63-dda6ca954a45" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-817c-95b0-c840e638a86d" class="">Самый действенный способ определить, какая перед вами проекция - посмотреть на конфигурацию сетки параллелей и меридианов:</p></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-81ab-9282-e6211fa710d6" class="image"><a href="Untitled%2015.png"><img style="width:528px" src="Untitled%2015.png"/></a></figure></div><div style="display:contents" dir="auto"><h2 id="2763e57c-5871-8195-b32e-d1e716f48fc6" class="">Способы изображения</h2></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-814f-8c33-d09c01ea9276" class=""><strong><span style="border-bottom:0.05em solid">Картографическая семиотика</span></strong> - раздел, в котором изучаются системы картографических знаков, как особый “язык” карты.</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8124-bb7e-fa4aa57dabf5" class="">Для топографических, навигационных и аэрокосмических карт используются общепринятые стандартные системы условных обозначений.</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-81c4-ae09-caf2f38ce632" class="">В остальных случаях для построения картографических знаковых систем используются графические переменные:</p></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-8154-b72b-fe758fcf7475" class="image"><a href="Untitled%2016.png"><img style="width:624px" src="Untitled%2016.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-81ac-9f5d-d32a393cd6f3" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-819c-ade0-e0611c75496b" class=""><strong><span style="border-bottom:0.05em solid">Для нанесения объектов на карту есть 12 способов изображения:</span></strong></p></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-8109-a900-e4a5be557253" class="image"><a href="Untitled%2017.png"><img style="width:720px" src="Untitled%2017.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-811e-9076-f53c627c8c4d" class="">В настоящее время к этим 12 способам добавился ещё один - динамический (движение знаков по карте, дефилирование цвета и т.п.)</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8161-8586-deac5608100d" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-810f-ba0a-fd1f052fc565" class=""><em><strong>1. Какие способы изображения следует использовать, если требуется составить карту:</strong></em></p></div><div style="display:contents" dir="auto"><ul id="2763e57c-5871-81d3-939e-e9426aea465a" class="bulleted-list"><li style="list-style-type:disc"><em><strong>Распространения кириллицы -?</strong></em></li></ul></div><div style="display:contents" dir="auto"><ul id="2763e57c-5871-8192-b2b3-d63e69e6f608" class="bulleted-list"><li style="list-style-type:disc"><em><strong>Поголовья КРС - ?</strong></em></li></ul></div><div style="display:contents" dir="auto"><ul id="2763e57c-5871-81d4-9f5d-ced69d83293b" class="bulleted-list"><li style="list-style-type:disc"><em><strong>Ареала обитания бурого медведя - ?</strong></em></li></ul></div><div style="display:contents" dir="auto"><ul id="2763e57c-5871-813c-8a99-fd759d04118d" class="bulleted-list"><li style="list-style-type:disc"><em><strong>Половозрастной структуры населения эмиратов ОАЭ - ?</strong></em></li></ul></div><div style="display:contents" dir="auto"><ul id="2763e57c-5871-8196-8d68-d5d70570f02e" class="bulleted-list"><li style="list-style-type:disc"><em><strong>Густоты речной сети - ?</strong></em></li></ul></div><div style="display:contents" dir="auto"><ul id="2763e57c-5871-8178-a3e6-d69e28392bfa" class="bulleted-list"><li style="list-style-type:disc"><em><strong>Алюминиевой промышленности в мире - ?</strong></em></li></ul></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8149-8f6c-db0a9dfdec44" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2763e57c-5871-812b-8c41-d7d217825e8c" class="">Топографические карты</h2></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-81a4-93f9-f70f3ab1fe0b" class="">см. Атлас “Ориентирование на местности”</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-816c-b640-c4d0b515f193" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2763e57c-5871-811d-8b98-c1b1e709bfe8" class="">Изолинии</h2></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8130-a350-ce9adb256312" class=""><strong><span style="border-bottom:0.05em solid">Интерполяция</span></strong> - построение изолиний по точкам</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-81a3-a14a-f6743ac068c2" class=""><strong><span style="border-bottom:0.05em solid">Интервал сечения</span></strong> - разность между отметками двух соседних изолиний</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8150-b0fd-e87e3f37bd61" class=""><strong><span style="border-bottom:0.05em solid">Заложение изолиний</span></strong> - расстояние между изолиниями на карте в конкретном месте. Характеризует скорость изменения показателя на местности (например, в случае изогипс - уклон)</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-81dd-a4eb-e2604d9c013d" class=""><strong><span style="border-bottom:0.05em solid">Псевдоизолинии</span></strong> от изолиний отличаются тем, что характеризуют распределение дискретных объектов (например, залесённость территории или поголовье КРС) и проводятся на основе интерполяции статистических данных.</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-810e-966a-fbbdb99e5357" class="">Изолинии и псевдоизолинии часто дополняются послойной окраской</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8176-abc8-e3ace9f795e2" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-81b2-a947-c659f1d91066" class="">В зависимости от картографируемого показателя изолинии могут иметь множество названий. Про них можно (и нужно) почитать, например, по ссылке ниже (но увлекаться не советую): </p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8127-b337-f8fcdc7fdc47" class=""><mark class="highlight-yellow_background"><a href="https://www.thoughtco.com/what-are-isolines-4068084">https://www.thoughtco.com/what-are-isolines-4068084</a></mark><mark class="highlight-yellow_background"> (на английском языке)</mark></p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-81d0-98c2-de1ad8607495" class="">Основные:</p></div><div style="display:contents" dir="auto"><ul id="2763e57c-5871-8116-acc0-c49013fd3711" class="bulleted-list"><li style="list-style-type:disc">Изогипсы (горизонтали, высота местности)</li></ul></div><div style="display:contents" dir="auto"><ul id="2763e57c-5871-814c-a29e-d9816cde610e" class="bulleted-list"><li style="list-style-type:disc">Изобаты (глубины)</li></ul></div><div style="display:contents" dir="auto"><ul id="2763e57c-5871-81aa-9a88-f7f603617c6b" class="bulleted-list"><li style="list-style-type:disc">Изобары (давление)</li></ul></div><div style="display:contents" dir="auto"><ul id="2763e57c-5871-8101-aab4-f912d55da892" class="bulleted-list"><li style="list-style-type:disc">Изотермы (температура)</li></ul></div><div style="display:contents" dir="auto"><ul id="2763e57c-5871-812c-b55a-eec530cd6de0" class="bulleted-list"><li style="list-style-type:disc">Изогиеты (количество атмосферных осадков)</li></ul></div><div style="display:contents" dir="auto"><ul id="2763e57c-5871-8168-9ce3-d07dfc61dbb7" class="bulleted-list"><li style="list-style-type:disc">Изотахи (скорость ветра или течения)</li></ul></div><div style="display:contents" dir="auto"><ul id="2763e57c-5871-8163-8be9-cf2d64aaca74" class="bulleted-list"><li style="list-style-type:disc">Изоанемоны (средние скорости ветра)</li></ul></div><div style="display:contents" dir="auto"><ul id="2763e57c-5871-8149-88a0-ea8823c27731" class="bulleted-list"><li style="list-style-type:disc">Изогалины (солёность вод)</li></ul></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-81fd-9e56-e8d933d87612" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2763e57c-5871-810b-9b11-cb8a926de197" class="">Горизонтали и работа с ними</h2></div><div style="display:contents" dir="auto"><h3 id="2763e57c-5871-81d0-9b0f-f05e9de0ec3e" class="">Принцип построения горизонталей</h3></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-81b4-8b3d-eec17d68b8d4" class="image" style="text-align:left"><a href="Untitled%2018.png"><img style="width:672px" src="Untitled%2018.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-81af-92c6-f66d21a8bd09" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-818d-a8bc-c5bd9171b075" class="image" style="text-align:left"><a href="Untitled%2019.png"><img style="width:672px" src="Untitled%2019.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-81cb-89a7-fe80a4080332" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-81bc-aa71-dd64fa4a5f98" class=""><strong><span style="border-bottom:0.05em solid">Разные формы рельефа на картах</span></strong></p></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-813c-9a7b-d8acf8eed833" class="image" style="text-align:left"><a href="Untitled.jpeg"><img style="width:432px" src="Untitled.jpeg"/></a></figure></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-812d-aa73-f431584c029d" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8132-a634-c47c384c2f35" class=""><strong><span style="border-bottom:0.05em solid">Угол наклона поверхности</span></strong></p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-81bf-a28b-f48f0ecc4b8d" class="">Можно найти из тригонометрии. Если дан график заложений - можно воспользоваться им.</p></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-81ff-a5bc-e6054d0548e1" class="image" style="text-align:left"><a href="Untitled%2020.png"><img style="width:288px" src="Untitled%2020.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-810e-a479-d3c3c3e9e8a9" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8110-b7b2-e9dc3d53dc36" class=""><strong><span style="border-bottom:0.05em solid">Построение морфометрического профиля</span></strong></p></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-8113-948d-ea9f250d7c76" class="image" style="text-align:left"><a href="Untitled%2021.png"><img style="width:528px" src="Untitled%2021.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-814a-988d-fe2fed560526" class="image" style="text-align:left"><a href="Untitled%2022.png"><img style="width:528px" src="Untitled%2022.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-814c-b2d2-eaed5d316d05" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8153-9ee1-f65a38c6cc28" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-812d-bcd7-e27e6fc89b40" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8120-941d-f0a1b132fb5c" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-812d-9b45-ff134db654f4" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-81c5-961d-c9ef2934863e" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2763e57c-5871-811a-9512-e4dc7cbcffff" class="">Картография в задачах и задачках</h2></div><div style="display:contents" dir="auto"><h3 id="2763e57c-5871-8162-ac8f-d73ed38ede2e" class="">№1</h3></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-8106-b1dc-e5ecf0a5e773" class="image" style="text-align:left"><a href="Untitled%2023.png"><img style="width:672px" src="Untitled%2023.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-81dc-9eac-ea50722ea40b" class="image" style="text-align:left"><a href="Untitled%2024.png"><img style="width:672px" src="Untitled%2024.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-813d-a812-dbf17a53e502" class="image" style="text-align:left"><a href="Untitled%2025.png"><img style="width:576px" src="Untitled%2025.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-8175-9f83-ff8c0c39891a" class="image" style="text-align:left"><a href="Untitled%2026.png"><img style="width:720px" src="Untitled%2026.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-81b1-bb0c-ee5753617612" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2763e57c-5871-8129-b153-f414e880d96f" class="">№2</h3></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-8148-af7d-ccd1bc2b32e2" class="image" style="text-align:left"><a href="Untitled%2027.png"><img style="width:768px" src="Untitled%2027.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-815d-8a27-cef1a2e57102" class="image" style="text-align:left"><a href="Untitled%2028.png"><img style="width:768px" src="Untitled%2028.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-8122-97cc-e9bdf0f6d38f" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2763e57c-5871-81a2-b2a7-ccb1b2e928b3" class="">№3</h3></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-817d-a591-d7bcac2494be" class="image" style="text-align:left"><a href="Untitled%2029.png"><img style="width:720px" src="Untitled%2029.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-8104-a5ab-e5349e0b6491" class="image" style="text-align:left"><a href="Untitled%2030.png"><img style="width:624px" src="Untitled%2030.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2763e57c-5871-81ec-9d63-c39e32a7780c" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="2763e57c-5871-813b-8df3-de3ac88598c7" class="">№4</h3></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-8140-8bd6-e3a5346952be" class="image" style="text-align:left"><a href="Untitled%2031.png"><img style="width:720px" src="Untitled%2031.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2763e57c-5871-8151-af93-c45c4d7d467b" class="image"><a href="Untitled%2032.png"><img style="width:864px" src="Untitled%2032.png"/></a></figure></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
